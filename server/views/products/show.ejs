@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title><%= product.name %> | Premium Store</title>
+  </head>
+
+  <body class="bg-slate-50 font-sans antialiased text-slate-900">
+    <%- include('../partials/header.ejs') %>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <nav class="flex mb-8 text-sm font-medium text-slate-500">
+        <a href="/products/all-products" class="hover:text-indigo-600">Products</a>
+        <span class="mx-2">/</span>
+        <span class="text-slate-900 truncate"><%= product.name %></span>
+      </nav>
+
+      <!-- Product Card (UNCHANGED) -->
+      <div class="relative bg-white rounded-3xl shadow-2xl shadow-slate-200/60 overflow-hidden border border-slate-100">
+
+        <a
+          href="/products/edit/<%= product._id %>"
+          class="absolute top-6 right-6 z-20 inline-flex items-center gap-2 bg-white/90 backdrop-blur-md hover:bg-indigo-50 text-indigo-700 font-bold px-4 py-2 rounded-full shadow-md border border-indigo-100"
+        >
+          Edit
+        </a>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+
+          <!-- Image -->
+          <div class="lg:col-span-7 bg-slate-100 p-8 flex items-center justify-center">
+            <img
+              src="<%= product.image || '/images/no-image.png' %>"
+              alt="<%= product.name %>"
+              class="rounded-2xl object-cover w-full aspect-[4/3]"
+            />
+          </div>
+
+          <!-- Details -->
+          <div class="lg:col-span-5 p-12 flex flex-col">
+            <h1 class="text-4xl font-extrabold mb-4"><%= product.name %></h1>
+            <p class="text-3xl font-black text-indigo-600 mb-6">₹<%= product.price %></p>
+
+            <p class="text-slate-600 mb-8 leading-relaxed">
+              <%= product.description %>
+            </p>
+
+            <div class="grid grid-cols-2 gap-4 py-6 border-y border-slate-100 mb-8">
+              <div>
+                <p class="text-xs font-bold text-slate-400 uppercase">Warranty</p>
+                <p class="font-semibold"><%= product.warranty %> Year(s)</p>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-slate-400 uppercase">Added On</p>
+                <p class="font-semibold">
+                  <%= new Date(product.dateCreated).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }) %>
+                </p>
+              </div>
+            </div>
+
+            <% if (product.isAvailable) { %>
+              <button class="bg-slate-900 hover:bg-indigo-600 text-white font-bold py-4 rounded-2xl">
+                Add to Cart
+              </button>
+            <% } else { %>
+              <button disabled class="bg-slate-100 text-slate-400 py-4 rounded-2xl">
+                Currently Unavailable
+              </button>
+            <% } %>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVIEWS SECTION (NEW, ADDED BELOW) -->
+      <section class="max-w-4xl mx-auto mt-20">
+
+        <!-- Add Review -->
+        <div class="bg-white rounded-3xl border border-slate-100 shadow-lg p-8 mb-14">
+          <h2 class="text-2xl font-extrabold mb-6">Write a Review</h2>
+
+          <form
+            action="/products/reviews/<%= product._id %>"
+            method="POST"
+            class="space-y-6"
+          >
+            <!-- Rating -->
+            <div>
+              <label class="block text-sm font-bold mb-2 text-slate-600">
+                Rating
+              </label>
+              <div class="flex flex-row-reverse justify-end gap-1">
+                <% for (let i = 5; i >= 1; i--) { %>
+                  <input
+                    type="radio"
+                    id="star-<%= i %>"
+                    name="rating"
+                    value="<%= i %>"
+                    class="peer hidden"
+                    required
+                  />
+                  <label
+                    for="star-<%= i %>"
+                    class="cursor-pointer text-2xl text-slate-300 peer-checked:text-indigo-600 hover:text-indigo-500"
+                  >
+                    ★
+                  </label>
+                <% } %>
+              </div>
+            </div>
+
+            <!-- Comment -->
+            <div>
+              <label class="block text-sm font-bold mb-2 text-slate-600">
+                Review
+              </label>
+              <textarea
+                name="comment"
+                rows="4"
+                required
+                placeholder="Share your experience with this product…"
+                class="w-full rounded-2xl border border-slate-200 px-5 py-4 focus:ring-2 focus:ring-indigo-500 outline-none resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-4 rounded-2xl transition"
+            >
+              Submit Review
+            </button>
+          </form>
+        </div>
+
+        <!-- Reviews List -->
+        <div class="space-y-6">
+          <h2 class="text-2xl font-extrabold">Customer Reviews</h2>
+
+          <% if (product.reviews && product.reviews.length > 0) { %>
+            <% product.reviews.forEach(review => { %>
+              <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                  <p class="font-bold"><%= review.name %></p>
+                  <div class="text-indigo-600 font-bold">
+                    <%= '★'.repeat(review.rating) %>
+                    <span class="text-slate-300">
+                      <%= '★'.repeat(5 - review.rating) %>
+                    </span>
+                  </div>
+                </div>
+                <p class="text-slate-600"><%= review.comment %></p>
+                <p class="text-xs text-slate-400 mt-3">
+                  <%= new Date(review.createdAt).toLocaleDateString('en-IN') %>
+                </p>
+              </div>
+            <% }) %>
+          <% } else { %>
+            <p class="text-slate-500 italic">
+              No reviews yet. Be the first to review this product.
+            </p>
+          <% } %>
+        </div>
+      </section>
+    </main>
+
+    <%- include('../partials/footer.ejs') %>
+  </body>
+</html>
