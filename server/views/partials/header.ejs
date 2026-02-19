@@ -29,15 +29,21 @@
 
         <!-- Auth Buttons -->
         <div class="hidden md:flex items-center space-x-4">
+          <% if (!currentUser) { %>
             <a href="/auth/trylogin" class="text-gray-600 hover:text-indigo-600 px-4 py-2 text-m font-medium transition-colors duration-200">
               Login
             </a>
             <a href="/auth/tryregister" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg text-m font-medium transition-colors duration-200 shadow-sm hover:shadow-md">
               Register
             </a>
-            <!-- <a href="/auth/logout" class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg text-m font-medium transition-colors duration-200 shadow-sm hover:shadow-md">
+            <% } else { %>
+            <a href="/auth/profile" class="text-gray-600 hover:text-indigo-600 px-4 py-2 text-m font-medium transition-colors duration-200">
+              Profile
+            </a>
+            <a href="/auth/logout" class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg text-m font-medium transition-colors duration-200 shadow-sm hover:shadow-md">
               Logout
-            </a> -->
+            </a>
+            <% } %>
         </div>
 
         <!-- Cart Icon & Mobile menu button -->
@@ -62,9 +68,13 @@
       </div>
       <div class="px-4 py-4 border-t border-gray-100">
         <div class="flex flex-col space-y-3">
+          <% if (!currentUser) { %>
           <a href="/auth/trylogin" class="text-gray-600 hover:text-indigo-600 px-4 py-2.5 text-center border border-gray-300 rounded-lg text-base font-medium">Login</a>
           <a href="/auth/tryregister" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 text-center rounded-lg text-base font-medium">Register</a>
-          <!-- <a href="/auth/logout" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 text-center rounded-lg text-base font-medium">Logout</a> -->
+          <% } else { %>
+          <a href="/auth/profile" class="text-gray-600 hover:text-indigo-600 px-4 py-2.5 text-center border border-gray-300 rounded-lg text-base font-medium">Profile</a>
+          <a href="/auth/logout" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 text-center rounded-lg text-base font-medium">Logout</a>
+          <% } %>
         </div>
       </div>
     </div>

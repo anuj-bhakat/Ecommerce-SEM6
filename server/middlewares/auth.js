@@ -1,11 +1,10 @@
 import jwt from "jsonwebtoken";
 
-export const isAuth=(req,res,next)=>{
-    const {token}=req.cookies;
-    if(token){
-        const token1=jwt.verify(token,process.env.JWT_SECRET);
-        req.user=token1;
-        return next();
+
+export const isLoggedIn = (req,res,next)=>{
+    if(!req.isAuthenticated()){
+        req.flash("error","Please login first");
+        return res.redirect("/auth/trylogin");
     }
-    return res.redirect("/auth/trylogin");
-}
+    next();
+};

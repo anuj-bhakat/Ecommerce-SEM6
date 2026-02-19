@@ -2,14 +2,15 @@ import express from "express";
 import { addProductController,deleteProduct,editProductController,getAllProducts, updateProductController } from "../controllers/productController.js";
 import Product from "../models/productModel.js";
 import { validateProduct } from "../middlewares/validate.js";
+import { isLoggedIn } from "../middlewares/auth.js";
 
 const router=express.Router();
 
 router.get("/all-products",getAllProducts);
 
-router.post("/add", validateProduct, addProductController);
+router.post("/add", isLoggedIn, validateProduct, addProductController);
 
-router.get("/new",(req, res)=>{
+router.get("/new",isLoggedIn, (req, res)=>{
     res.render("products/new");
 })
 
@@ -20,10 +21,10 @@ router.get("/:id", async(req,res)=>{
     res.render('products/show',{product});
 })
 
-router.get("/edit/:id",editProductController);
+router.get("/edit/:id",isLoggedIn, editProductController);
 
-router.patch("/edit/:id",validateProduct    , updateProductController);
+router.patch("/edit/:id",isLoggedIn, validateProduct, updateProductController);
 
-router.delete('/:id', deleteProduct);
+router.delete('/:id',isLoggedIn, deleteProduct);
 
 export default router;
