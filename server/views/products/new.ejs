@@ -3,14 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Add Product</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style type="text/tailwindcss">
-      @theme {
-        --color-clifford: #da373d;
-      }
-    </style>
   </head>
+
   <body class="bg-gray-100 min-h-screen">
     <%- include('../partials/header.ejs') %>
 
@@ -20,88 +16,98 @@
           Add New Product
         </h2>
 
-        <form action="/products/add" method="POST" class="space-y-5">
+        <form
+          action="/products/add"
+          method="POST"
+          class="space-y-5 needs-validation"
+          novalidate
+        >
+
           <!-- Name -->
           <div>
-            <label for="name" class="block text-sm font-medium text-gray-700">
+            <label class="block text-sm font-medium text-gray-700">
               Product Name
             </label>
             <input
               type="text"
               name="name"
-              id="name"
+              required
               placeholder="Name of Product"
-              class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+              class="input-field"
             />
+            <p class="error-text hidden">Product name is required.</p>
           </div>
 
           <!-- Image -->
           <div>
-            <label for="image" class="block text-sm font-medium text-gray-700">
+            <label class="block text-sm font-medium text-gray-700">
               Image URL
             </label>
             <input
-              type="text"
+              type="url"
               name="image"
-              id="image"
+              required
               placeholder="https://example.com/image.jpg"
-              class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+              class="input-field"
             />
+            <p class="error-text hidden">Valid image URL is required.</p>
           </div>
 
           <!-- Price -->
           <div>
-            <label for="price" class="block text-sm font-medium text-gray-700">
+            <label class="block text-sm font-medium text-gray-700">
               Price
             </label>
+
             <div
               class="mt-1 flex rounded-lg border border-gray-300 overflow-hidden focus-within:ring-2 focus-within:ring-green-500"
+              id="priceWrapper"
             >
               <span class="bg-gray-100 px-4 flex items-center text-gray-600">
                 Rs.
               </span>
+
               <input
                 type="number"
                 name="price"
-                id="price"
+                required
+                min="0"
                 placeholder="0"
                 class="w-full px-4 py-2 focus:outline-none"
               />
             </div>
+
+            <p class="error-text hidden">Please enter a valid price.</p>
           </div>
 
           <!-- Description -->
           <div>
-            <label
-              for="description"
-              class="block text-sm font-medium text-gray-700"
-            >
+            <label class="block text-sm font-medium text-gray-700">
               Description
             </label>
             <textarea
               name="description"
-              id="description"
               rows="4"
+              required
               placeholder="Description of Product"
-              class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+              class="input-field"
             ></textarea>
+            <p class="error-text hidden">Description is required.</p>
           </div>
 
           <!-- Warranty -->
           <div>
-            <label
-              for="warranty"
-              class="block text-sm font-medium text-gray-700"
-            >
+            <label class="block text-sm font-medium text-gray-700">
               Warranty
             </label>
             <input
               type="text"
               name="warranty"
-              id="warranty"
+              required
               placeholder="e.g. 1 Year"
-              class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+              class="input-field"
             />
+            <p class="error-text hidden">Warranty information is required.</p>
           </div>
 
           <!-- Submit -->
@@ -116,5 +122,69 @@
     </div>
 
     <%- include('../partials/footer.ejs') %>
+
+    <!-- Tailwind Custom Styles -->
+    <style type="text/tailwindcss">
+      .input-field {
+        @apply mt-1 w-full rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500;
+      }
+
+      .input-error {
+        @apply border-red-500 ring-2 ring-red-500 focus:ring-red-500;
+      }
+
+      .input-success {
+        @apply border-green-500 ring-2 ring-green-500 focus:ring-green-500;
+      }
+
+      .error-text {
+        @apply text-red-500 text-sm mt-1;
+      }
+    </style>
+
+    <!-- Validation Script -->
+    <script>
+      (() => {
+        "use strict";
+
+        const form = document.querySelector(".needs-validation");
+
+        form.addEventListener("submit", function (event) {
+          let isValid = true;
+
+          const inputs = form.querySelectorAll("input, textarea");
+
+          inputs.forEach((input) => {
+            const errorText = input.closest("div").querySelector(".error-text");
+
+            // Handle price separately (border is on wrapper)
+            const wrapper =
+              input.name === "price"
+                ? document.getElementById("priceWrapper")
+                : input;
+
+            if (!input.checkValidity()) {
+              isValid = false;
+
+              wrapper.classList.remove("input-success");
+              wrapper.classList.add("input-error");
+
+              if (errorText) errorText.classList.remove("hidden");
+            } else {
+              wrapper.classList.remove("input-error");
+              wrapper.classList.add("input-success");
+
+              if (errorText) errorText.classList.add("hidden");
+            }
+          });
+
+          if (!isValid) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        });
+      })();
+    </script>
+
   </body>
 </html>

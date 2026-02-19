@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Register</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
       @theme {
@@ -12,7 +12,8 @@
     </style>
   </head>
   <body>
-    <%- include("./partials/header.ejs") %>
+    <%- include("../partials/header.ejs") %>
+    <%- include("../partials/flash.ejs") %>
     <div class="min-h-screen flex justify-center p-10">
     <div
       class="w-full max-w-lg bg-white rounded-2xl shadow-sm border border-gray-200"
@@ -153,6 +154,6 @@
       </form>
     </div>
     </div>
-    <%- include("./partials/footer.ejs") %>
+    <%- include("../partials/footer.ejs") %>
   </body>
 </html>

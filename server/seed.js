@@ -19,6 +19,7 @@ const products=[{
 
 const seedDb = async ()=>{
     await Product.insertMany(products);
+    await Product.deleteMany();
 }
 
 

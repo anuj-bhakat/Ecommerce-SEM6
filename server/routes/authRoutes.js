@@ -1,6 +1,8 @@
 import express from "express";
 import { register,login, trylogin, tryregister, profile, logout } from "../controllers/authController.js";
 import { isAuth } from "../middlewares/auth.js";
+import passport from "passport";
+import User from "../models/userModel.js";
 
 const router=express.Router();
 
